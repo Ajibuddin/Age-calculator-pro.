@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বয়স ক্যালকুলেটর | Age Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .description {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="date"]:focus {
+            border-color: #6a11cb;
+        }
+        
+        button {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result-container {
+            background: linear-gradient(135deg, #6a11cb21 0%, #2575fc21 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .result-title {
+            color: #2575fc;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .result-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .result-item {
+            flex-basis: 48%;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #6a11cb;
+            margin: 10px 0;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .next-birthday {
+            background: #ffeb3b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .share-btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .facebook {
+            background: #3b5998;
+            color: white;
+            border: none;
+        }
+        
+        .whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+        }
+        
+        .twitter {
+            background: #1DA1F2;
+            color: white;
+            border: none;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .ad-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        @media (max-width: 600px) {
+            .result-item {
+                flex-basis: 100%;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ব্যানার এড -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'efb975245dfcbf39d8bf2511556127d8',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/efb975245dfcbf39d8bf2511556127d8/invoke.js"></script>
+    </div>
+
+    <div class="container">
+        <h1><i class="fas fa-calculator"></i> Age calculator pro </h1>
+        <p class="description">আপনার জন্ম তারিখ গণনা করুন এবং আপনার সঠিক বয়স বছর, মাস, সপ্তাহ ও দিনে জানুন।</p>
+        
+        <div class="input-group">
+            <label for="birthdate">আপনার জন্ম তারিখ</label>
+            <input type="date" id="birthdate" max="2023-12-31">
+        </div>
+        
+        <button onclick="calculateAge()"><i class="fas fa-calculator"></i> বয়স গণনা করুন</button>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-title">আপনার বয়সের বিশদ তথ্য</h2>
+            <div class="result-box">
+                <div class="result-item">
+                    <div class="result-value" id="years">0</div>
+                    <div class="result-label">বছর</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="months">0</div>
+                    <div class="result-label">মাস</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="weeks">0</div>
+                    <div class="result-label">সপ্তাহ</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="days">0</div>
+                    <div class="result-label">দিন</div>
+                </div>
+            </div>
+            
+            <div class="next-birthday" id="nextBirthday"></div>
+            
+            <div class="share-buttons">
+                <button class="share-btn facebook" onclick="shareOnFacebook()">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+                <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="share-btn twitter" onclick="shareOnTwitter()">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- নেটিভ এড -->
+    <div class="ad-container">
+        <script async="async" data-cfasync="false" src="//pl27301233.profitableratecpm.com/e7fd480e41e28b01d6784af1b694c4b1/invoke.js"></script>
+        <div id="container-e7fd480e41e28b01d6784af1b694c4b1"></div>
+    </div>
+
+    <div class="footer">
+        <p>© ২০২৫ বয়স ক্যালকুলেটর | তৈরি করেছেন আজিবুদ্দিন সেখ</p>
+    </div>
+
+    <script>
+        function calculateAge() {
+            const birthdateInput = document.getElementById('birthdate').value;
+            
+            if (!birthdateInput) {
+                alert('দয়া করে আপনার জন্ম তারিখ নির্বাচন করুন');
+                return;
+            }
+            
+            const birthdate = new Date(birthdateInput);
+            const today = new Date();
+            
+            // Calculate years
+            let ageYears = today.getFullYear() - birthdate.getFullYear();
+            
+            // Calculate months
+            let ageMonths = today.getMonth() - birthdate.getMonth();
+            if (ageMonths < 0) {
+                ageYears--;
+                ageMonths += 12;
+            }
+            
+            // Calculate days
+            let ageDays = today.getDate() - birthdate.getDate();
+            if (ageDays < 0) {
+                ageMonths--;
+                // Days in previous month
+                const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                ageDays += lastMonth.getDate();
+                
+                if (ageMonths < 0) {
+                    ageYears--;
+                    ageMonths += 12;
+                }
+            }
+            
+            // Calculate total days
+            const diffTime = Math.abs(today - birthdate);
+            const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // Calculate weeks
+            const totalWeeks = Math.floor(totalDays / 7);
+            
+            // Next birthday calculation
+            const nextBirthday = new Date(today.getFullYear(), birthdate.getMonth(), birthdate.getDate());
+            if (nextBirthday < today) {
+                nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+            }
+            
+            const diffTimeBirthday = Math.abs(nextBirthday - today);
+            const daysUntilBirthday = Math.ceil(diffTimeBirthday / (1000 * 60 * 60 * 24));
+            
+            // Update the UI
+            document.getElementById('years').textContent = ageYears;
+            document.getElementById('months').textContent = ageMonths;
+            document.getElementById('weeks').textContent = totalWeeks;
+            document.getElementById('days').textContent = totalDays;
+            
+            document.getElementById('nextBirthday').textContent = 
+                `আপনার পরবর্তী জন্মদিন: ${daysUntilBirthday} দিন বাকি`;
+            
+            // Show result container
+            document.getElementById('resultContainer').style.display = 'block';
+        }
+        
+        // Set max date to today
+        document.getElementById('birthdate').max = new Date().toISOString().split("T")[0];
+        
+        // Share functions
+        function shareOnFacebook() {
+            const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+            window.open(shareUrl, '_blank');
+        }
+        
+        function shareOnWhatsApp() {
+            const shareText = 'আমি এই অসাধারণ বয়স ক্যালকুলেটর অ্যাপটি ব্যবহার করেছি! আপনিও试试 করুন: ' + window.location.href;
+            const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            window.open(shareUrl, '_blank');
+        }
+        
+        function shareOnTwitter() {
+            const shareText = 'আমি এই অসাধারণ বয়স ক্যালকুলেটর অ্যাপটি ব্যবহার করেছি!';
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(window.location.href)}`;
+            window.open(shareUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
